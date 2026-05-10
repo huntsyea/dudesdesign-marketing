@@ -15,25 +15,32 @@ npm run build # production build → dist/
 npm run preview
 ```
 
-## Recommended hosting
+## Current deployment
 
-Any static host works. Recommended order of preference:
+- **Production URL:** https://dudesdesign-marketing.vercel.app
+- **Vercel project:** `dudesdesign/dudesdesign-marketing` (Astro preset, Node 24)
+- **Git remote:** https://github.com/huntsyea/dudesdesign-marketing (auto-deploys `main`)
+- No environment variables are required.
 
-1. **Vercel** — zero-config for Astro, free TLS, instant previews. Set the project root to this repo, framework preset `Astro`, build command `npm run build`, output `dist`.
-2. **Netlify** — same idea, build `npm run build`, publish `dist`.
-3. **Cloudflare Pages** — same idea; set Node version `20+`.
+Push to `main` triggers a production deploy. Open a PR for a preview URL.
 
-No environment variables are required for the first launch.
+## Hosting alternatives
+
+If you ever need to move off Vercel, any static host works:
+
+- **Netlify** — build `npm run build`, publish `dist`.
+- **Cloudflare Pages** — same; set Node version `20+`.
 
 ## Domain setup (dudesdesign.com)
 
-1. Buy/own `dudesdesign.com` at the registrar.
-2. Add the domain in Vercel/Netlify project settings.
-3. Point the registrar DNS at the host:
-   - Apex `@`: A/ALIAS as instructed by the host.
-   - `www`: CNAME to the host.
-4. Enable HTTPS (auto on Vercel/Netlify/CF Pages).
-5. After DNS propagates, set `www` → apex 301 redirect at the host.
+The domain is already in the Vercel account but not yet attached to this project.
+
+1. `vercel domains add dudesdesign.com dudesdesign-marketing` (or attach via the dashboard).
+2. Point the registrar DNS at Vercel:
+   - Apex `@`: A `76.76.21.21` (or ALIAS / ANAME if supported).
+   - `www`: CNAME `cname.vercel-dns.com`.
+3. HTTPS issues automatically once DNS verifies.
+4. Set `www` → apex 301 redirect at the project domain settings.
 
 ## Pre-launch checklist
 
@@ -53,4 +60,17 @@ No environment variables are required for the first launch.
 ## Known follow-ups
 
 - Sitemap is hand-written; switch to `@astrojs/sitemap` if/when it stops crashing on single-route builds (it crashed during initial scaffolding, so it's intentionally not installed).
-- No GitHub remote configured. To attach: create the empty repo at GitHub, then `git remote add origin git@github.com:<org>/<repo>.git && git push -u origin main`.
+- GitHub remote is attached at https://github.com/huntsyea/dudesdesign-marketing — Vercel deploys on every push to `main`.
+
+## Programmatic SEO with Astro
+
+Yes — Astro supports programmatic SEO at least as well as Next.js for static sites, and is generally a better fit because everything is prerendered at build time:
+
+- **Dynamic routes:** `src/pages/services/[slug].astro` with `export async function getStaticPaths()` returning an array of `{ params, props }` generates one static HTML file per entry. Equivalent to Next's `getStaticPaths` + `getStaticProps`.
+- **Content Collections:** `src/content/` with a typed schema (Zod) — ideal for service pages, location pages, case studies, blog. Pulled into routes via `getCollection()`.
+- **Per-page metadata:** Each page passes its own `title`, `description`, `canonical`, `ogImage` to `BaseLayout.astro` — already wired.
+- **Structured data:** Add per-page JSON-LD (`Service`, `LocalBusiness`, `Article`) the same way `Organization` is added in `BaseLayout`.
+- **Sitemap at scale:** `@astrojs/sitemap` integration auto-generates entries once there's more than one route. (It crashed on a single-route build during initial scaffolding — re-enable when adding the second page.)
+- **RSS:** `@astrojs/rss` for blog/changelog feeds.
+
+Suggested first programmatic-SEO surface: a `services/[slug]` collection (4–8 pages: web design for plumbers, dentists, contractors, etc.) backed by an MDX content collection. That is the highest-leverage SEO move once the homepage settles.

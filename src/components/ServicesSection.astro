@@ -1,25 +1,27 @@
 ---
-const services = [
+const lead = {
+  title: "Website Strategy Review",
+  meta: "Best first step",
+  body: "A focused look at your current site: where you’re losing visitors, what’s unclear, what’s slow, what to fix first. You get a written report. Most clients find this alone is worth 10× the cost.",
+  bullets: [
+    "Clarity check: is your offer obvious in 5 seconds?",
+    "Mobile and conversion path review",
+    "Performance and on-page SEO basics",
+  ],
+};
+
+const others = [
   {
-    title: "Website Strategy + Audit",
-    badge: "Best first step",
-    body: "A focused review of your current site: clarity, mobile experience, conversion path, and SEO basics — with a written plan you can act on.",
-    bullets: ["Clarity map", "Conversion recommendations", "Performance & SEO checks"],
-  },
-  {
-    title: "Landing Page / One-Page Site",
+    title: "Landing Page or One-Page Site",
     body: "A single, high-trust page built for a service, campaign, or new offer. Fast to launch, easy to iterate on.",
-    bullets: ["Hero, proof, CTA flow", "Mobile-first layout", "Form or lead capture"],
   },
   {
     title: "Full Marketing Website",
-    body: "A complete homepage, services, and supporting pages with a real design system, SEO basics, and a clean handoff.",
-    bullets: ["Reusable design system", "Service & process pages", "On-page SEO setup"],
+    body: "Homepage, services, and supporting pages with a real design system, SEO basics, and a clean handoff.",
   },
   {
     title: "Ongoing Improvements",
-    body: "Monthly improvements: speed fixes, copy tightening, CRO experiments, and content updates so the site keeps earning.",
-    bullets: ["CRO experiments", "Speed & content updates", "Analytics review"],
+    body: "Monthly improvements: speed fixes, copy tightening, small CRO tests, and content updates so the site keeps earning.",
   },
 ];
 ---
@@ -35,25 +37,32 @@ const services = [
       </p>
     </header>
 
-    <ul class="services-grid">
-      {services.map((s) => (
-        <li class={`service-card${s.badge ? " service-card--featured" : ""}`}>
-          {s.badge && <span class="service-badge">{s.badge}</span>}
-          <h3 class="h3 service-title">{s.title}</h3>
-          <p class="service-body">{s.body}</p>
-          <ul class="service-bullets">
-            {s.bullets.map((b) => (
-              <li>
-                <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14">
-                  <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <span>{b}</span>
-              </li>
-            ))}
-          </ul>
+    <ol class="services-list">
+      <li class="service-lead">
+        <div class="service-lead-meta">
+          <span class="service-lead-tag">{lead.meta}</span>
+        </div>
+        <h3 class="h3 service-lead-title">{lead.title}</h3>
+        <p class="service-lead-body">{lead.body}</p>
+        <ul class="service-bullets">
+          {lead.bullets.map((b) => (
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14">
+                <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
+      </li>
+
+      {others.map((s) => (
+        <li class="service-item">
+          <h4 class="service-item-title">{s.title}</h4>
+          <p class="service-item-body">{s.body}</p>
         </li>
       ))}
-    </ul>
+    </ol>
 
     <div class="services-cta">
       <a href="#review" class="button">Start with a review</a>
@@ -66,71 +75,74 @@ const services = [
   .services-head .h2 { margin-top: .75rem; }
   .services-head .lede { margin-top: 1rem; }
 
-  .services-grid {
+  .services-list {
     list-style: none;
+    counter-reset: none;
     margin: 2.5rem 0 0;
     padding: 0;
     display: grid;
-    gap: 1rem;
-    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 760px;
   }
 
-  .service-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: .85rem;
-    padding: 1.5rem 1.5rem;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
+  .service-lead {
+    border-left: 4px solid var(--color-brand);
+    padding: .25rem 0 .5rem 1.25rem;
   }
-  .service-card--featured {
-    box-shadow: var(--shadow-card);
-    border-color: color-mix(in oklab, var(--color-brand) 30%, var(--color-border));
-  }
-
-  .service-badge {
-    position: absolute;
-    top: 1rem; right: 1rem;
-    background: var(--color-ink);
-    color: #fff;
-    padding: .3rem .65rem;
-    border-radius: 999px;
-    font-size: .6875rem;
-    font-weight: 600;
-    letter-spacing: .05em;
+  .service-lead-meta { margin-bottom: .5rem; }
+  .service-lead-tag {
+    display: inline-block;
+    font-size: .75rem;
+    letter-spacing: .08em;
     text-transform: uppercase;
+    font-weight: 600;
+    color: var(--color-accent);
   }
-
-  .service-title { padding-right: 5rem; }
-  .service-body { color: var(--color-ink-soft); }
+  .service-lead-title { margin-top: .15rem; }
+  .service-lead-body {
+    margin-top: .65rem;
+    color: var(--color-ink-soft);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    max-width: 60ch;
+  }
 
   .service-bullets {
     list-style: none;
     padding: 0;
-    margin: .25rem 0 0;
+    margin: 1rem 0 0;
     display: grid;
     gap: .5rem;
     color: var(--color-ink-soft);
     font-size: .9375rem;
   }
-  .service-bullets li { display: inline-flex; align-items: center; gap: .55rem; }
-  .service-bullets svg { color: var(--color-brand); flex: none; }
+  .service-bullets li { display: flex; align-items: flex-start; gap: .55rem; }
+  .service-bullets svg { color: var(--color-brand); flex: none; margin-top: .35rem; }
+
+  .service-item {
+    padding: 1rem 0 .25rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .service-item-title {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 650;
+    color: var(--color-ink);
+    letter-spacing: -0.01em;
+  }
+  .service-item-body {
+    margin-top: .35rem;
+    color: var(--color-ink-soft);
+    font-size: 1rem;
+    line-height: 1.55;
+    max-width: 60ch;
+  }
 
   .services-cta { margin-top: 2.5rem; }
   .services-cta .button { width: 100%; }
 
   @media (min-width: 720px) {
-    .services-grid { grid-template-columns: repeat(2, 1fr); padding: 0; }
-    .service-card { padding: 1.75rem; }
     .services-cta { display: flex; justify-content: flex-start; }
     .services-cta .button { width: auto; }
-  }
-  @media (min-width: 1000px) {
-    .services-grid { grid-template-columns: repeat(4, 1fr); }
-    .service-card { padding: 1.6rem 1.4rem 1.75rem; }
-    .service-title { padding-right: 0; }
-    .service-card--featured .service-title { padding-right: 5rem; }
   }
 </style>

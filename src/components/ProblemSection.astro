@@ -1,10 +1,9 @@
 ---
 const issues = [
-  "Visitors can’t tell what you do fast enough.",
-  "The mobile experience feels like an afterthought.",
-  "The design doesn’t match the quality of the business.",
-  "The CTA path is vague or buried.",
-  "The site is slow, bloated, or difficult to update.",
+  "Your offer isn’t clear enough in the first sentence.",
+  "The mobile experience feels like an afterthought — pinching, scrolling, wrong tap targets.",
+  "There’s no clear next step — the CTA is buried, vague, or asks for too much too soon.",
+  "The site doesn’t signal trust — no proof, no name, no real voice.",
 ];
 ---
 
@@ -13,18 +12,20 @@ const issues = [
     <div class="problem-head">
       <span class="eyebrow">Diagnosis</span>
       <h2 id="problem-title" class="h2">Your site looks fine, but it isn’t doing its job.</h2>
-      <p class="lede">
-        Most small-business websites are not technically broken. They are quietly
-        losing leads — unclear, slow on mobile, or missing the trust signals a
-        real buyer needs before picking up the phone.
+      <p class="lede problem-lede">
+        The problem usually isn’t ugly design. It’s ambiguity. Visitors arrive
+        and can’t tell fast enough what you do, who you serve, or why to pick
+        you instead of whoever’s next in the search results. So they leave.
       </p>
     </div>
 
-    <ul class="problem-grid">
-      {issues.map((text, i) => (
-        <li class="problem-card">
-          <span class="problem-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-          <p>{text}</p>
+    <ul class="problem-list">
+      {issues.map((text) => (
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14">
+            <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>{text}</span>
         </li>
       ))}
     </ul>
@@ -34,49 +35,31 @@ const issues = [
 <style>
   .problem { background: var(--color-bg); }
 
-  .problem-head { max-width: 60ch; }
+  .problem-head { max-width: 62ch; }
   .problem-head .h2 { margin-top: .75rem; }
-  .problem-head .lede { margin-top: 1rem; }
+  .problem-lede { margin-top: 1.25rem; }
 
-  .problem-grid {
+  .problem-list {
     list-style: none;
-    margin: 2.5rem 0 0;
+    margin: 2rem 0 0;
     padding: 0;
     display: grid;
     gap: 1rem;
-    grid-template-columns: 1fr;
+    max-width: 62ch;
   }
 
-  .problem-card {
+  .problem-list li {
     display: flex;
+    gap: .75rem;
     align-items: flex-start;
-    gap: 1rem;
-    padding: 1.25rem 1.25rem;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-  }
-
-  .problem-num {
-    flex: none;
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
-    color: var(--color-accent);
-    font-size: .8125rem;
-    letter-spacing: 0.06em;
-    padding-top: .15rem;
-  }
-
-  .problem-card p {
     color: var(--color-ink);
-    font-weight: 500;
-    font-size: 1rem;
+    font-size: 1.0625rem;
+    line-height: 1.55;
   }
 
-  @media (min-width: 720px) {
-    .problem-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (min-width: 1000px) {
-    .problem-grid { grid-template-columns: repeat(3, 1fr); }
+  .problem-list svg {
+    color: var(--color-brand);
+    flex: none;
+    margin-top: .5rem;
   }
 </style>

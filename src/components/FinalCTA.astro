@@ -5,17 +5,21 @@ const contactEmail = "hello@dudesdesign.com";
 <section id="review" class="cta section" aria-labelledby="cta-title">
   <div class="container cta-shell">
     <div class="cta-copy">
-      <span class="eyebrow">Book a website review</span>
+      <span class="eyebrow">Get a site review</span>
       <h2 id="cta-title" class="h2">Want to know what your website is costing you?</h2>
       <p class="lede">
-        Book a short website review. We’ll identify the biggest clarity, trust,
+        Book a short site review. We’ll identify the biggest clarity, trust,
         mobile, and conversion issues — then tell you what to fix first.
+      </p>
+      <p class="cta-friction">
+        No sales call. No deck. Just a straight look at your site and what to
+        fix first.
       </p>
     </div>
 
     <div class="cta-actions">
       <a href={`mailto:${contactEmail}?subject=Website%20review%20request`} class="button cta-primary">
-        Book a website review
+        Get a free site review
       </a>
       <a href={`mailto:${contactEmail}`} class="cta-secondary">
         Or email {contactEmail}
@@ -30,7 +34,7 @@ const contactEmail = "hello@dudesdesign.com";
   .cta-shell {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 28px;
+    border-radius: 20px;
     padding: clamp(1.75rem, 5vw, 3rem);
     box-shadow: var(--shadow-card);
     display: grid;
@@ -39,6 +43,13 @@ const contactEmail = "hello@dudesdesign.com";
 
   .cta-copy .h2 { margin-top: .65rem; max-width: 22ch; }
   .cta-copy .lede { margin-top: 1rem; }
+  .cta-friction {
+    margin-top: .85rem;
+    color: var(--color-ink-soft);
+    font-size: .9375rem;
+    line-height: 1.55;
+    max-width: 52ch;
+  }
 
   .cta-actions {
     display: flex;

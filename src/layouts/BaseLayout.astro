@@ -9,8 +9,8 @@ export interface Props {
 }
 
 const {
-  title = "Dude’s Web Design | Mobile-First Websites for Small Businesses",
-  description = "Dude’s Web Design builds fast, mobile-first marketing websites that clarify your offer, build trust, and turn more visitors into leads.",
+  title = "Dude’s Web Design — Fast, clear websites for small businesses",
+  description = "Dude’s Web Design builds mobile-first marketing sites for small businesses. Clear offer, fast load, built to bring in leads.",
   canonical = "https://dudesdesign.com/",
   ogImage = "/og-image.jpg",
 } = Astro.props;
@@ -33,6 +33,9 @@ const orgJsonLd = {
     <meta name="theme-color" content="#fbfaf7" />
     <meta name="color-scheme" content="light" />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -46,13 +49,13 @@ const orgJsonLd = {
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Dude’s Web Design — A sharper website for serious small businesses." />
+    <meta property="og:image:alt" content="Dude’s Web Design — Fast, clear websites for small businesses." />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(ogImage, "https://dudesdesign.com").toString()} />
-    <meta name="twitter:image:alt" content="Dude’s Web Design — A sharper website for serious small businesses." />
+    <meta name="twitter:image:alt" content="Dude’s Web Design — Fast, clear websites for small businesses." />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />

@@ -44,7 +44,7 @@ The domain is already in the Vercel account but not yet attached to this project
 
 ## Pre-launch checklist
 
-- [ ] Real OG image (1200×630 PNG/JPG) replaces `public/og-image.svg`. Update default in `src/layouts/BaseLayout.astro` if filename changes.
+- [x] Real OG image (1200×630 JPG) at `public/og-image.jpg`. SVG removed; default in `BaseLayout.astro` updated. (WEB-12)
 - [ ] Favicon `.png` fallback (`public/favicon.png`) added if you want broader email-client compatibility.
 - [ ] Update `mailto:hello@dudesdesign.com` to the real intake address (`Footer.astro`, `FinalCTA.astro`) — or swap to a hosted form.
 - [ ] Run Lighthouse mobile audit on the deployed preview URL. Target ≥ 90 Performance, ≥ 95 Accessibility/Best Practices/SEO.
@@ -56,6 +56,12 @@ The domain is already in the Vercel account but not yet attached to this project
 - Add analytics only when needed; prefer a lightweight option (Plausible, Vercel Web Analytics).
 - Add real proof (logos, before/after, metrics) into `ProofSection.astro` as it accumulates.
 - Add per-service detail pages under `src/pages/services/` when sales conversations validate them.
+
+## Launch QA decisions (WEB-12)
+
+- **Mobile nav:** Accepted CTA-only mobile header for v1. Page is a single-route long-form with anchor links (`#services`, `#process`, `#proof`); on mobile, smooth-scroll plus the visible "Book a review" CTA covers intent without adding a hamburger menu, JS, or surface area. Revisit when a second route ships (e.g., `/services/[slug]`).
+- **CTA destination:** Accepted `mailto:hello@dudesdesign.com` for MVP. Keeps the site zero-JS and zero-dependency, and matches an early-stage sales motion where a human-replied email is higher-touch than a form. **Future TODO:** swap to a Cal.com booking link or a lightweight form (Formspree/Resend) once intake volume justifies it; centralise the `contactEmail`/`bookingHref` in one place when that happens.
+- **Organization schema `sameAs`:** Removed the empty array. Re-add only when real, public profile URLs exist (LinkedIn, Instagram, etc.). Avoiding empty noise in the JSON-LD.
 
 ## Known follow-ups
 

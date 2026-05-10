@@ -1,0 +1,136 @@
+---
+const services = [
+  {
+    title: "Website Strategy + Audit",
+    badge: "Best first step",
+    body: "A focused review of your current site: clarity, mobile experience, conversion path, and SEO basics — with a written plan you can act on.",
+    bullets: ["Clarity map", "Conversion recommendations", "Performance & SEO checks"],
+  },
+  {
+    title: "Landing Page / One-Page Site",
+    body: "A single, high-trust page built for a service, campaign, or new offer. Fast to launch, easy to iterate on.",
+    bullets: ["Hero, proof, CTA flow", "Mobile-first layout", "Form or lead capture"],
+  },
+  {
+    title: "Full Marketing Website",
+    body: "A complete homepage, services, and supporting pages with a real design system, SEO basics, and a clean handoff.",
+    bullets: ["Reusable design system", "Service & process pages", "On-page SEO setup"],
+  },
+  {
+    title: "Ongoing Improvements",
+    body: "Monthly improvements: speed fixes, copy tightening, CRO experiments, and content updates so the site keeps earning.",
+    bullets: ["CRO experiments", "Speed & content updates", "Analytics review"],
+  },
+];
+---
+
+<section id="services" class="services section" aria-labelledby="services-title">
+  <div class="container">
+    <header class="services-head">
+      <span class="eyebrow">Services</span>
+      <h2 id="services-title" class="h2">Built for the work small businesses actually need.</h2>
+      <p class="lede">
+        No retainers you don’t need. No overbuilt platforms. Pick the smallest
+        engagement that solves the real problem.
+      </p>
+    </header>
+
+    <ul class="services-grid">
+      {services.map((s) => (
+        <li class={`service-card${s.badge ? " service-card--featured" : ""}`}>
+          {s.badge && <span class="service-badge">{s.badge}</span>}
+          <h3 class="h3 service-title">{s.title}</h3>
+          <p class="service-body">{s.body}</p>
+          <ul class="service-bullets">
+            {s.bullets.map((b) => (
+              <li>
+                <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14">
+                  <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+
+    <div class="services-cta">
+      <a href="#review" class="button">Start with a review</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-head { max-width: 60ch; }
+  .services-head .h2 { margin-top: .75rem; }
+  .services-head .lede { margin-top: 1rem; }
+
+  .services-grid {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+    padding: 1.5rem 1.5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+  .service-card--featured {
+    box-shadow: var(--shadow-card);
+    border-color: color-mix(in oklab, var(--color-brand) 30%, var(--color-border));
+  }
+
+  .service-badge {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: var(--color-ink);
+    color: #fff;
+    padding: .3rem .65rem;
+    border-radius: 999px;
+    font-size: .6875rem;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+
+  .service-title { padding-right: 5rem; }
+  .service-body { color: var(--color-ink-soft); }
+
+  .service-bullets {
+    list-style: none;
+    padding: 0;
+    margin: .25rem 0 0;
+    display: grid;
+    gap: .5rem;
+    color: var(--color-ink-soft);
+    font-size: .9375rem;
+  }
+  .service-bullets li { display: inline-flex; align-items: center; gap: .55rem; }
+  .service-bullets svg { color: var(--color-brand); flex: none; }
+
+  .services-cta { margin-top: 2.5rem; }
+  .services-cta .button { width: 100%; }
+
+  @media (min-width: 720px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); padding: 0; }
+    .service-card { padding: 1.75rem; }
+    .services-cta { display: flex; justify-content: flex-start; }
+    .services-cta .button { width: auto; }
+  }
+  @media (min-width: 1000px) {
+    .services-grid { grid-template-columns: repeat(4, 1fr); }
+    .service-card { padding: 1.6rem 1.4rem 1.75rem; }
+    .service-title { padding-right: 0; }
+    .service-card--featured .service-title { padding-right: 5rem; }
+  }
+</style>

@@ -1,0 +1,187 @@
+---
+const trustCues = [
+  "Mobile-first",
+  "SEO-ready",
+  "Performance-focused",
+  "Built to convert",
+];
+
+const auditPoints = [
+  { label: "Mobile clarity", value: "A+", note: "Readable, tappable, fast" },
+  { label: "Speed budget", value: "<2s", note: "LCP target on 4G" },
+  { label: "CTA path", value: "1", note: "One primary action" },
+  { label: "SEO basics", value: "✓", note: "Title, meta, schema, sitemap" },
+];
+---
+
+<section class="hero section" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Web design for serious small businesses</span>
+      <h1 id="hero-title" class="h1 hero-title">
+        A sharper website for the business you’re actually building.
+      </h1>
+      <p class="lede hero-lede">
+        Dude’s Web Design creates fast, mobile-first marketing sites that make your
+        offer clear, earn trust, and turn more visitors into leads.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#review" class="button">Book a website review</a>
+        <a href="#process" class="button button--secondary">See the process</a>
+      </div>
+
+      <ul class="trust-cues" aria-label="What you get">
+        {trustCues.map((cue) => (
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14">
+              <path
+                d="M3 8.5l3 3 7-7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>{cue}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <aside class="audit-card" aria-label="Sample website audit">
+      <div class="audit-window">
+        <div class="audit-chrome" aria-hidden="true">
+          <span class="dot" /><span class="dot" /><span class="dot" />
+          <span class="audit-url">dudesdesign.com / audit</span>
+        </div>
+        <div class="audit-body">
+          <div class="audit-head">
+            <p class="audit-eyebrow">Website Review</p>
+            <h2 class="audit-title">Clarity, speed, and conversion at a glance</h2>
+          </div>
+          <ul class="audit-list">
+            {auditPoints.map((p) => (
+              <li class="audit-item">
+                <div class="audit-meta">
+                  <span class="audit-label">{p.label}</span>
+                  <span class="audit-note">{p.note}</span>
+                </div>
+                <span class="audit-value">{p.value}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: clamp(3rem, 7vw, 5.5rem); }
+
+  .hero-grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4rem);
+    grid-template-columns: 1fr;
+    align-items: center;
+  }
+
+  .hero-title { margin-top: .9rem; max-width: 16ch; }
+  .hero-lede { margin-top: 1.25rem; }
+
+  .hero-actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+  }
+  .hero-actions .button { width: 100%; }
+
+  .trust-cues {
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem 1.25rem;
+    color: var(--color-ink-soft);
+    font-size: .9375rem;
+  }
+  .trust-cues li { display: inline-flex; align-items: center; gap: .5rem; }
+  .trust-cues svg { color: var(--color-brand); flex: none; }
+
+  .audit-card { width: 100%; }
+  .audit-window {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-mock);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .audit-chrome {
+    display: flex;
+    align-items: center;
+    gap: .375rem;
+    padding: .75rem 1rem;
+    background: var(--color-surface-muted);
+    border-bottom: 1px solid var(--color-border);
+    font-size: .8125rem;
+    color: var(--color-muted);
+  }
+  .audit-chrome .dot {
+    width: 10px; height: 10px; border-radius: 999px; background: #d6cfc1;
+  }
+  .audit-url { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+  .audit-body { padding: 1.5rem 1.5rem 1.75rem; }
+  .audit-eyebrow {
+    margin: 0 0 .35rem;
+    font-size: .75rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--color-brand);
+  }
+  .audit-title {
+    font-size: 1.125rem;
+    font-weight: 620;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  .audit-list { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: .75rem; }
+  .audit-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .85rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: #fff;
+  }
+  .audit-meta { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+  .audit-label { font-weight: 600; color: var(--color-ink); font-size: .9375rem; }
+  .audit-note { font-size: .8125rem; color: var(--color-muted); }
+  .audit-value {
+    font-weight: 700;
+    color: var(--color-brand);
+    background: color-mix(in oklab, var(--color-brand) 10%, white);
+    padding: .35rem .65rem;
+    border-radius: 999px;
+    font-size: .875rem;
+    letter-spacing: -0.01em;
+  }
+
+  @media (min-width: 720px) {
+    .hero-actions { flex-direction: row; }
+    .hero-actions .button { width: auto; }
+  }
+
+  @media (min-width: 960px) {
+    .hero-grid { grid-template-columns: 1.1fr .9fr; }
+    .audit-card { justify-self: end; max-width: 460px; }
+  }
+</style>

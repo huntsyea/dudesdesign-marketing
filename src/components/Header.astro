@@ -1,0 +1,81 @@
+---
+---
+
+<header class="site-header">
+  <div class="container header-row">
+    <a href="/" class="brand" aria-label="Dude’s Web Design — home">
+      <span class="brand-mark" aria-hidden="true">D.</span>
+      <span class="brand-name">Dude’s Web Design</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#proof">Proof</a>
+    </nav>
+
+    <a href="#review" class="button header-cta">Book a review</a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in oklab, var(--color-bg) 92%, transparent);
+    backdrop-filter: saturate(140%) blur(8px);
+    -webkit-backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid color-mix(in oklab, var(--color-border) 60%, transparent);
+  }
+
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-block: .75rem;
+    min-height: 64px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    color: var(--color-ink);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    font-size: 1.0625rem;
+    text-decoration: none;
+  }
+  .brand:hover { color: var(--color-ink); text-decoration: none; }
+
+  .brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--color-ink);
+    color: #fff;
+    font-weight: 700;
+    font-size: .9rem;
+    letter-spacing: -0.04em;
+  }
+
+  .nav {
+    display: none;
+    gap: 1.5rem;
+    font-size: .9375rem;
+    font-weight: 500;
+    color: var(--color-ink-soft);
+  }
+  .nav a { color: inherit; }
+  .nav a:hover { color: var(--color-ink); text-decoration: none; }
+
+  .header-cta { padding: 0 18px; min-height: 42px; font-size: .875rem; }
+
+  @media (min-width: 720px) {
+    .nav { display: inline-flex; }
+    .header-cta { min-height: 44px; padding: 0 20px; }
+  }
+</style>

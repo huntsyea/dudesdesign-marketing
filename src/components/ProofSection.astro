@@ -1,0 +1,131 @@
+---
+const stats = [
+  { value: "90+", label: "Lighthouse goal", note: "Mobile performance, every release." },
+  { value: "<2s", label: "Target load", note: "LCP under 2 seconds on 4G." },
+  { value: "1", label: "Primary CTA", note: "Per page. No competing actions." },
+  { value: "✓", label: "SEO basics", note: "Title, meta, schema, sitemap." },
+];
+
+const standards = [
+  "Built around mobile behavior — not desktop-first afterthoughts.",
+  "SEO basics included from the start, not bolted on later.",
+  "Performance budget set before launch, then defended after.",
+  "Clear handoff: you own the site, the content, and the analytics.",
+  "No mystery plugin pile. Easy to update, easy to maintain.",
+];
+---
+
+<section id="proof" class="proof section" aria-labelledby="proof-title">
+  <div class="container">
+    <header class="proof-head">
+      <span class="eyebrow eyebrow--dark">What we hold ourselves to</span>
+      <h2 id="proof-title" class="h2 proof-title">Trust before testimonials.</h2>
+      <p class="proof-lede">
+        Until the case studies pile up, the standards do the talking. Every site
+        we ship meets the same baseline before it goes live.
+      </p>
+    </header>
+
+    <ul class="stat-grid">
+      {stats.map((s) => (
+        <li class="stat-card">
+          <div class="stat-value">{s.value}</div>
+          <div class="stat-label">{s.label}</div>
+          <p class="stat-note">{s.note}</p>
+        </li>
+      ))}
+    </ul>
+
+    <ul class="standards-list">
+      {standards.map((line) => (
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14">
+            <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>{line}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .proof {
+    background: var(--color-dark);
+    color: #fff;
+  }
+  .proof :global(h2),
+  .proof :global(h3) { color: #fff; }
+  .proof .eyebrow--dark { color: color-mix(in oklab, var(--color-accent) 90%, white); }
+
+  .proof-head { max-width: 60ch; }
+  .proof-title { margin-top: .75rem; }
+  .proof-lede {
+    margin-top: 1rem;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    max-width: 60ch;
+  }
+
+  .stat-grid {
+    list-style: none;
+    margin: 2.75rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-card {
+    background: var(--color-dark-soft);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: var(--radius-card);
+    padding: 1.25rem 1.25rem 1.4rem;
+  }
+
+  .stat-value {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    color: #fff;
+    line-height: 1;
+  }
+  .stat-label {
+    margin-top: .65rem;
+    font-weight: 600;
+    color: #fff;
+    font-size: .9375rem;
+  }
+  .stat-note {
+    margin-top: .35rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: .875rem;
+    line-height: 1.5;
+  }
+
+  .standards-list {
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    display: grid;
+    gap: .75rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1rem;
+  }
+  .standards-list li {
+    display: flex;
+    gap: .65rem;
+    align-items: flex-start;
+  }
+  .standards-list svg {
+    color: var(--color-accent);
+    flex: none;
+    margin-top: .35rem;
+  }
+
+  @media (min-width: 720px) {
+    .stat-grid { grid-template-columns: repeat(4, 1fr); }
+    .stat-card { padding: 1.5rem 1.5rem 1.75rem; }
+  }
+</style>

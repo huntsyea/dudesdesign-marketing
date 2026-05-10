@@ -1,0 +1,82 @@
+---
+const issues = [
+  "Visitors can’t tell what you do fast enough.",
+  "The mobile experience feels like an afterthought.",
+  "The design doesn’t match the quality of the business.",
+  "The CTA path is vague or buried.",
+  "The site is slow, bloated, or difficult to update.",
+];
+---
+
+<section class="problem section" aria-labelledby="problem-title">
+  <div class="container">
+    <div class="problem-head">
+      <span class="eyebrow">Diagnosis</span>
+      <h2 id="problem-title" class="h2">Your site looks fine, but it isn’t doing its job.</h2>
+      <p class="lede">
+        Most small-business websites are not technically broken. They are quietly
+        losing leads — unclear, slow on mobile, or missing the trust signals a
+        real buyer needs before picking up the phone.
+      </p>
+    </div>
+
+    <ul class="problem-grid">
+      {issues.map((text, i) => (
+        <li class="problem-card">
+          <span class="problem-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .problem { background: var(--color-bg); }
+
+  .problem-head { max-width: 60ch; }
+  .problem-head .h2 { margin-top: .75rem; }
+  .problem-head .lede { margin-top: 1rem; }
+
+  .problem-grid {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  .problem-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.25rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+
+  .problem-num {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--color-accent);
+    font-size: .8125rem;
+    letter-spacing: 0.06em;
+    padding-top: .15rem;
+  }
+
+  .problem-card p {
+    color: var(--color-ink);
+    font-weight: 500;
+    font-size: 1rem;
+  }
+
+  @media (min-width: 720px) {
+    .problem-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1000px) {
+    .problem-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer" aria-labelledby="footer-title">
+  <div class="container footer-grid">
+    <div>
+      <p id="footer-title" class="footer-brand">Dude’s Web Design</p>
+      <p class="footer-tag">
+        Mobile-first marketing websites for serious small businesses.
+      </p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#proof">Standards</a>
+      <a href="#review">Book a review</a>
+    </nav>
+
+    <div class="footer-contact">
+      <a href="mailto:hello@dudesdesign.com">hello@dudesdesign.com</a>
+      <p class="footer-copyright">© {year} Dude’s Web Design. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    background: var(--color-bg);
+    padding-block: 2.5rem;
+    color: var(--color-ink-soft);
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 1.75rem;
+    grid-template-columns: 1fr;
+  }
+
+  .footer-brand {
+    margin: 0;
+    color: var(--color-ink);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    font-size: 1.0625rem;
+  }
+  .footer-tag {
+    margin: .35rem 0 0;
+    color: var(--color-ink-soft);
+    font-size: .9375rem;
+    max-width: 40ch;
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    font-size: .9375rem;
+  }
+  .footer-nav a { color: var(--color-ink-soft); }
+  .footer-nav a:hover { color: var(--color-ink); text-decoration: none; }
+
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    font-size: .9375rem;
+  }
+  .footer-copyright {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: .8125rem;
+  }
+
+  @media (min-width: 880px) {
+    .footer-grid {
+      grid-template-columns: 1.5fr 1fr 1fr;
+      align-items: start;
+      gap: 2.5rem;
+    }
+    .footer-contact { align-items: flex-end; text-align: right; }
+  }
+</style>
